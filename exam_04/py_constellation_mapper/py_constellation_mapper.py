@@ -1,11 +1,11 @@
 
 def constellation_mapper(stars: list[tuple[int, int]], dim: int) -> list[str]:
     star_set = set(stars)
-    result = []
+    constelation = []
 
-    for r in range(dim):
-        row = ""
-        for c in range(dim):
-            row += "*" if (r, c) in star_set else "."
-        result.append(row)
-    return result
+    for row in range(dim):
+        line = ""
+        for col in range(dim):
+            line += "*" if (row, col) in star_set else "."
+        constelation.append(line)
+    return constelation
