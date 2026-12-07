@@ -4,6 +4,7 @@ def list_intersection_finder(lists: list[list[int]]) -> list[int]:
 
     for i in lists[1:]:
         intersection &= set(i)
+
     return (sorted(intersection))
 
 
