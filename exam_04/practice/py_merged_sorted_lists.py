@@ -15,10 +15,11 @@ def merge_two(list1: list, list2: list):
 
 
 def merge_sorted_lists(lists: list[list[int]]) -> list[int]:
-    out = []
+    merged = []
+
     for lst in lists:
-        out = merge_two(out, lst)
-    return out
+        merged = merge_two(merged, lst)
+    return merged
 
 
 print(merge_sorted_lists([[1, 3, 5], [2, 4, 6]]))
