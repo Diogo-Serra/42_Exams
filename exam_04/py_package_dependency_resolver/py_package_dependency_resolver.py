@@ -1,16 +1,16 @@
 def package_dependency_resolver(packages: dict[str, list[str]]) -> list[str]:
 
     order = []
-    remaining = set(packages)
-
-    while remaining:
-        ready = sorted(
-            p for p in remaining
-            if all(d in order for d in packages[p] if d in packages)
-        )
+    while len(order) < len(packages):
+        ready = [name for name in sorted(packages) if name not in order and
+                 all(d in order for d in packages[name] if d in packages)]
         if not ready:
             return []
         order.extend(ready)
-        remaining.difference_update(ready)
-
     return order
+
+
+print(package_dependency_resolver(
+    {"app": ["database"],
+     "database": ["driver"],
+     "driver": []}))
