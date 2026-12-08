@@ -1,26 +1,25 @@
 
 def merge_two(left, right):
-    merged = []
+    out = []
     i = 0
     j = 0
+
     while i < len(left) and j < len(right):
-        if left[i] <= right[j]:
-            merged.append(left[i])
+        if left[i] < right[j]:
+            out.append(left[i])
             i += 1
         else:
-            merged.append(right[j])
+            out.append(right[j])
             j += 1
-    while i < len(left):
-        merged.append(left[i])
-        i += 1
-    while j < len(right):
-        merged.append(right[j])
-        j += 1
-    return merged
+    return (out + left[i:] + right[j:])
 
 
 def merge_sorted_lists(lists: list[list[int]]) -> list[int]:
-    result = []
-    for lst in lists:
-        result = merge_two(result, lst)
-    return result
+    merged = []
+
+    for i in lists:
+        merged = merge_two(merged, i)
+    return merged
+
+
+print(merge_sorted_lists([[1, 3, 5], [2, 4, 6]]))

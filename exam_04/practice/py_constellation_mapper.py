@@ -11,4 +11,4 @@ def constellation_mapper(stars: list[tuple[int, int]], dim: int) -> list[str]:
     return constellation
 
 
-print(constellation_mapper([(0, 0), (1, 1), (2, 2)], 3))
+print(constellation_mapper([(1, 1), (0, 1), (2, 1), (1, 0), (1, 2)], 3))

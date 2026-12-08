@@ -5,7 +5,7 @@ def merge_two(list1: list, list2: list):
     j = 0
 
     while i < len(list1) and j < len(list2):
-        if list1[i] <= list2[j]:
+        if list1[i] < list2[j]:
             out.append(list1[i])
             i += 1
         else:
@@ -17,8 +17,8 @@ def merge_two(list1: list, list2: list):
 def merge_sorted_lists(lists: list[list[int]]) -> list[int]:
     merged = []
 
-    for lst in lists:
-        merged = merge_two(merged, lst)
+    for i in lists:
+        merged = merge_two(merged, i)
     return merged
 
 

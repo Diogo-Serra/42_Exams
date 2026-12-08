@@ -12,3 +12,6 @@ def array_rotation_detector(arr1: list, arr2: list) -> bool:
         if r == arr2:
             return True
     return False
+
+
+print(array_rotation_detector([7, 5], [5, 7]))
