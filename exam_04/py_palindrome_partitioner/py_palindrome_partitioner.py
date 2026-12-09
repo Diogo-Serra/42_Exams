@@ -1,3 +1,4 @@
+
 def palindrome_partitioner(s: str) -> int:
     if not s:
         return 0
